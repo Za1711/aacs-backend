@@ -1,0 +1,15 @@
+[Unit]
+Description=AACS Camera MJPEG Stream Service
+After=network.target
+
+[Service]
+User=<YOUR_USER>
+SupplementaryGroups=video
+WorkingDirectory=/var/www/aacs-backend/camera-service
+# Gunakan Python virtualenv (.venv) atau /usr/bin/python3 jika dependensi terpasang global
+ExecStart=/var/www/aacs-backend/camera-service/.venv/bin/python /var/www/aacs-backend/camera-service/stream.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
